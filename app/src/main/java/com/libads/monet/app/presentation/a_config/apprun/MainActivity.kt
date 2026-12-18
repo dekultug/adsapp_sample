@@ -1,6 +1,13 @@
 package com.libads.monet.app.presentation.a_config.apprun
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.libads.monet.app.presentation.a_config.component.BannerBottomBar
+import com.libads.monet.flow.common.extension.compose.ScaffoldApp
+import com.libads.monet.flow.core.MonetFlow
 import androidx.compose.ui.graphics.toArgb
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -54,6 +61,18 @@ class MainActivity : MonetFlowActivity() {
             EnsureStatusBarVisible()
             content()
         }
+    }
+
+    @Composable
+    override fun AppScaffold(route: String, content: @Composable (PaddingValues) -> Unit) {
+        val isFeatureScreen = route.isNotEmpty() && !Screen.isFlowRoute(route)
+        ScaffoldApp(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = AppTheme.colors.background,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            bottomBar = { if (isFeatureScreen) BannerBottomBar(showBanner = !MonetFlow.isPremium) },
+            content = content,
+        )
     }
 
     override fun NavGraphBuilder.appGraph(navController: NavController) {
