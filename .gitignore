@@ -1,0 +1,16 @@
+*.iml
+.gradle
+.kotlin
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.DS_Store
+/.idea
+.claude/settings.local.json
+/keystores
+keystore.properties
+*.jks
+*.keystore
+*.pem

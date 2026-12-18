@@ -1,0 +1,189 @@
+{
+  "isEnableAds": true,
+  "isSystemPremium": false,
+  "facebookId": "",
+  "facebookClientToken": "",
+  "linkPrivacy": "",
+  "linkTos": "",
+  "timeAppearClosePaywall": 3,
+  "isAlwaysFirstFlow": true,
+  "productIdWeek": "weekly_premium_4.99",
+  "productIdMonth": "monthly_premium_9.99",
+  "productIdYear": "yearly_premium_49.99",
+  "timeOutSplash": 12,
+  "switchInterSplashOrAoaSplash": true,
+  "switchLoadNativeSplashSequential": false,
+  "timeOutNativeSplash": 8,
+  "timeDelayNativeSplash": 1,
+  "isAlwaysShowWelcome": true,
+  "isDefaultDarkTheme": true,
+  "isHasDotNextIntro1": true,
+  "isHasDotNextIntro2": true,
+  "isHasDotNextIntro3": true,
+  "isHasDotNextIntro4": true,
+  "intervalTime": 30,
+  "isLoadAoaOnBackground": true,
+  "timeCloseNativeFull": 3,
+  "ratioOpenStore": 20,
+  "timeDisappearOpenStore": 3,
+  "timeLanguagePrepare": 3,
+  "timeLanguageLoading": 3,
+  "isEnableUninstallFlow": true,
+  "openStoreTitle": {
+    "en": "Open Store",
+    "hi": "स्टोर खोलें",
+    "es": "Abrir tienda",
+    "pt": "Abrir loja",
+    "de": "Store öffnen",
+    "ko": "스토어 열기",
+    "ja": "ストアを開く",
+    "fr": "Ouvrir le store",
+    "it": "Apri store",
+    "ar": "افتح المتجر",
+    "th": "เปิดร้านค้า",
+    "id": "Buka Toko",
+    "tr": "Mağazayı aç",
+    "zh": "打开商店",
+    "tw": "開啟商店",
+    "ru": "Открыть магазин",
+    "vi": "Mở cửa hàng",
+    "ms": "Buka Kedai",
+    "phi": "Buksan ang Store"
+  },
+  "units": {
+    "aoa_splash": {
+      "enable": true,
+      "id": ""
+    },
+    "int_splash": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_splash": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": "",
+      "color": {
+        "cta": [
+          "#6249C8",
+          "#6249C8"
+        ],
+        "background": "#FFFFFF",
+        "border": "#E0E0E0"
+      }
+    },
+    "nt_full_splash": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_lang1": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_lang2": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_lang3": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_lang4": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_onb1": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_onb2": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_onb3": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_onb4": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_full_onb1": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_full_onb2": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_full_onb3": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "nt_full_onb4": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    },
+    "aoa": {
+      "enable": true,
+      "id": ""
+    },
+    "int_inapp": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": "",
+      "placements": {
+        "inter_close_paywall": true,
+        "inter_uninstall": true
+      }
+    },
+    "nt_inapp": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": "",
+      "color": {
+        "cta": [
+          "#6249C8",
+          "#6249C8"
+        ],
+        "background": "#FFFFFF",
+        "border": "#E0E0E0"
+      },
+      "placements": {
+        "native_uninstall": true
+      }
+    },
+    "nt_full_all": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": "",
+      "placements": {
+        "native_full_inter_close_paywall": true,
+        "native_full_inter_uninstall": true
+      }
+    },
+    "bn_inapp": {
+      "enable": true,
+      "id": ""
+    },
+    "rv_inapp": {
+      "enable": true,
+      "id": "",
+      "high_floor_id": ""
+    }
+  }
+}

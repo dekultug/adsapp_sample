@@ -1,0 +1,220 @@
+{
+  "project_info": {
+    "project_number": "158312531356",
+    "firebase_url": "https://practice-5f935-default-rtdb.firebaseio.com",
+    "project_id": "practice-5f935",
+    "storage_bucket": "practice-5f935.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:7ddb21a20f8e0d903d3459",
+        "android_client_info": {
+          "package_name": "com.example.ez_runcash"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:3c2335ea34b57ae33d3459",
+        "android_client_info": {
+          "package_name": "com.example.firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:4ea46e65ce273e103d3459",
+        "android_client_info": {
+          "package_name": "com.example.mergeaudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:41fac4c6d2ff8e193d3459",
+        "android_client_info": {
+          "package_name": "com.example.samplecompose"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:38b7a255870319733d3459",
+        "android_client_info": {
+          "package_name": "com.ld.aigenie.baby"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:4074c25e9d5b09773d3459",
+        "android_client_info": {
+          "package_name": "com.ld.aigenie.baby.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:bdc3711f502717153d3459",
+        "android_client_info": {
+          "package_name": "com.libads.monet.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:6824cd9e609028a13d3459",
+        "android_client_info": {
+          "package_name": "com.merttoptas.composebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:df1082008fafb35b3d3459",
+        "android_client_info": {
+          "package_name": "com.shorthub.drama.pop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:7a2e278a8760bbfe3d3459",
+        "android_client_info": {
+          "package_name": "com.shorthub.drama.pop.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158312531356:android:a0d2008a86599dbe3d3459",
+        "android_client_info": {
+          "package_name": "com.vidmp3.audioeditor.mergeaudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClPpCmhIG6Wn4NPhCoVItraLbvsFWO0l0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

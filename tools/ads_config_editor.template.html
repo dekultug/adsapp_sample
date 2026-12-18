@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NatalChart Tarot · Công cụ chỉnh cấu hình quảng cáo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3fb; --card: #ffffff; --ink: #1f1b3a; --muted: #5d5873; --line: #e4def5;
+    --primary: #6a4fd6; --primary-ink: #4b33b0; --primary-soft: #eee9fd;
+    --ok: #18864b; --ok-soft: #e4f6ec; --warn: #b8650a; --warn-soft: #fff4e2; --err: #c93636; --err-soft: #fdeaea;
+    --info: #2563b8; --info-soft: #e8f0fc;
+    --radius: 14px;
+    --font: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  code { font-family: var(--mono); font-size: 13px; background: #f1eefb; color: var(--primary-ink); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  b, strong { font-weight: 600; }
+
+  /* ---------- Thanh trên cùng ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .brand { display: flex; flex-direction: column; margin-right: 8px; }
+  .brand b { font-size: 18px; font-weight: 700; }
+  .brand span { font-size: 13px; color: var(--muted); }
+  .spacer { flex: 1; }
+  button, .btn { font-family: var(--font); font-size: 15px; font-weight: 500; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 9px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .12s; }
+  button:hover, .btn:hover { border-color: var(--primary); color: var(--primary-ink); }
+  button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  button.primary:hover { background: var(--primary-ink); color: #fff; }
+  button.ghost-danger { color: var(--err); }
+  .status { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 30px; background: var(--ok-soft); color: var(--ok); }
+  .status.changed { background: var(--warn-soft); color: var(--warn); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+
+  /* ---------- Hướng dẫn ---------- */
+  .guide { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 22px; }
+  .guide h2 { margin: 0 0 4px; font-size: 21px; }
+  .guide > p { margin: 0 0 16px; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { background: var(--primary-soft); border-radius: 12px; padding: 14px 16px; }
+  .step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .step > b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  details.faq { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  details.faq summary { cursor: pointer; font-weight: 600; color: var(--primary-ink); font-size: 15.5px; }
+  details.faq .faq-body { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; margin-top: 12px; font-size: 15px; }
+  details.faq .faq-body p { margin: 0; }
+  details.faq .faq-body p > b:first-child { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  /* ---------- Tabs ---------- */
+  nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; position: sticky; top: 68px; z-index: 10; background: var(--bg); padding: 8px 0; }
+  nav.tabs button { padding: 9px 16px; border-radius: 30px; font-size: 15px; }
+  nav.tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  nav.tabs button .cnt { font-size: 12px; background: var(--warn); color: #fff; border-radius: 20px; padding: 0 7px; margin-left: 2px; }
+
+  .tab-intro { background: var(--info-soft); color: #1d3f75; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; font-size: 15.5px; }
+  .tab-intro b { color: #12305e; }
+
+  /* ---------- Card & dòng cài đặt ---------- */
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 24px 10px; margin-bottom: 18px; }
+  section.card > h3 { font-size: 19px; margin: 16px 0 2px; }
+  section.card > p.hint { color: var(--muted); margin: 0 0 6px; font-size: 15px; }
+  .row { display: grid; grid-template-columns: 1fr 300px; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); align-items: start; }
+  section.card > .row:first-of-type, .placements .row:first-child { border-top: 0; }
+  .row .title { font-size: 16.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row .key { margin-top: 2px; }
+  .row .desc { margin: 6px 0 0; font-size: 15px; color: #3c3757; }
+  .row .meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+  .row .meta .eg { background: #f6f4fd; border-radius: 8px; padding: 4px 10px; color: #3c3757; }
+  .row .control { padding-top: 2px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .row .def { font-size: 13px; color: var(--muted); }
+  .row.changed { background: linear-gradient(90deg, var(--warn-soft), rgba(255,244,226,0) 75%); margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
+  .badge.changed { background: var(--warn); color: #fff; }
+  .badge.test { background: var(--err-soft); color: var(--err); }
+  .badge.unused { background: #ececf2; color: #6b6880; }
+  .reset-one { font-size: 13px; padding: 3px 10px; border-radius: 8px; }
+
+  input[type=text], input[type=number], textarea { width: 100%; font-family: var(--font); font-size: 15.5px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  input[type=text]::placeholder { color: #a7a2bb; }
+  input:focus, textarea:focus { outline: 3px solid var(--primary-soft); border-color: var(--primary); }
+  .num { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .num input { text-align: right; font-weight: 600; }
+  .num span { color: var(--muted); white-space: nowrap; font-size: 15px; min-width: 52px; }
+
+  .switch-wrap { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+  .switch-wrap .lbl-on { color: var(--ok); } .switch-wrap .lbl-off { color: var(--muted); }
+  .switch { position: relative; width: 54px; height: 30px; display: inline-block; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #cdc7e0; border-radius: 30px; transition: .15s; cursor: pointer; }
+  .switch span::before { content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .switch input:checked + span { background: var(--ok); }
+  .switch input:checked + span::before { transform: translateX(24px); }
+
+  /* ---------- Unit quảng cáo ---------- */
+  .unit { border: 1px solid var(--line); border-radius: 12px; margin: 14px 0; overflow: hidden; background: #fff; }
+  .unit > summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; gap: 14px; align-items: center; background: #fbfaff; }
+  .unit[open] > summary { border-bottom: 1px solid var(--line); }
+  .unit > summary::-webkit-details-marker { display: none; }
+  .unit > summary .chev { font-size: 14px; color: var(--muted); transition: .15s; width: 16px; }
+  .unit[open] > summary .chev { transform: rotate(90deg); }
+  .unit > summary .t { flex: 1; min-width: 0; }
+  .unit > summary .t b { font-size: 17px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .unit > summary .t small { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .unit .body { padding: 4px 22px 14px; }
+  .unit .body .row.changed { margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
+  .kind { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 20px; background: var(--primary-soft); color: var(--primary-ink); }
+  .group-title { font-weight: 700; margin: 20px 0 4px; color: var(--primary-ink); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+  .placements { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .placements .row { grid-template-columns: 1fr auto; padding: 12px 0; }
+  .placements .row .title { font-size: 15.5px; font-weight: 500; }
+  .placements .row.changed { margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 8px; }
+  .bulk { display: flex; gap: 8px; align-items: center; margin: 18px 0 4px; flex-wrap: wrap; }
+  .bulk .bt { margin-right: auto; font-weight: 700; font-size: 16px; }
+  .bulk button { padding: 6px 12px; font-size: 14px; }
+  .colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 12px; }
+  .colors label { font-size: 14px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .colors .c { display: flex; gap: 8px; align-items: center; }
+  .colors input[type=color] { width: 42px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 2px; background: #fff; flex: none; cursor: pointer; }
+
+  .note { border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 15px; }
+  .note.warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+  .note.info { background: var(--info-soft); border-left: 4px solid var(--info); }
+  .note.err { background: var(--err-soft); border-left: 4px solid var(--err); }
+
+  #out { font-family: var(--mono); font-size: 13.5px; line-height: 1.5; height: 460px; white-space: pre; }
+  .toast { position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 10px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 12px; opacity: 0; transition: .2s; pointer-events: none; z-index: 50; font-size: 15px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .err-text { color: var(--err); font-weight: 600; }
+  .hidden { display: none !important; }
+
+  /* Hộp thoại dán JSON */
+  dialog { border: 0; border-radius: 16px; padding: 0; width: min(720px, 94vw); box-shadow: 0 20px 60px rgba(30,20,80,.25); }
+  dialog::backdrop { background: rgba(31,27,58,.45); }
+  dialog .dlg { padding: 22px 24px; }
+  dialog h3 { margin: 0 0 6px; font-size: 20px; }
+  dialog p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  dialog textarea { height: 280px; font-family: var(--mono); font-size: 13px; }
+  dialog .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .placements { grid-template-columns: 1fr; }
+    .colors { grid-template-columns: 1fr 1fr; }
+    details.faq .faq-body { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 15.5px; }
+    header { position: static; }
+    nav.tabs { position: static; }
+    .bar { padding: 10px 14px; gap: 8px; }
+    .brand { width: 100%; }
+    .spacer { display: none; }
+    button, .btn { padding: 8px 12px; font-size: 14px; }
+    main { padding: 14px; }
+    .guide { padding: 18px; }
+    .steps { grid-template-columns: 1fr; }
+    section.card { padding: 6px 16px 8px; }
+    .row { grid-template-columns: 1fr; gap: 10px; }
+    .row .control { align-items: stretch; }
+    .row.changed { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+    .colors { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>⚙️ Cấu hình quảng cáo · NatalChart Tarot</b><span>Chỉnh giá trị <code>ads_config</code> trên Firebase Remote Config</span></div>
+    <span id="changeCount" class="status">Đang là cấu hình mặc định</span>
+    <span class="spacer"></span>
+    <button id="btnImport">📥 Dán JSON từ Firebase</button>
+    <label class="btn">📂 Mở file .json<input id="fileInput" type="file" accept=".json,application/json" hidden></label>
+    <button id="btnReset" class="ghost-danger">↺ Về mặc định</button>
+    <button id="btnDownload">⬇️ Tải file</button>
+    <button id="btnCopy" class="primary">📋 Copy JSON</button>
+  </div>
+</header>
+
+<main>
+  <section class="guide">
+    <h2>👋 Hướng dẫn nhanh cho tester</h2>
+    <p>Trang này giúp bạn bật/tắt và chỉnh quảng cáo của app mà <b>không cần sửa JSON bằng tay</b>. Mọi thay đổi chỉ nằm trong trình duyệt của bạn cho tới khi bạn dán lên Firebase.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>Lấy cấu hình hiện tại</b><p>Firebase Console → <b>Remote Config</b> → parameter <code>ads_config</code> → copy giá trị → bấm <b>“Dán JSON từ Firebase”</b>. Muốn bắt đầu từ mặc định thì bỏ qua.</p></div>
+      <div class="step"><span class="n">2</span><b>Chỉnh theo kịch bản test</b><p>Đi qua từng tab. Mỗi dòng có giải thích <b>“Là gì”</b> và <b>“Khi test sẽ thấy”</b>. Dòng đã đổi được tô cam.</p></div>
+      <div class="step"><span class="n">3</span><b>Copy &amp; dán lên Firebase</b><p>Bấm <b>Copy JSON</b> → dán đè vào giá trị <code>ads_config</code> (kiểu dữ liệu <b>JSON</b>) → <b>Save</b> → <b>Publish changes</b>.</p></div>
+      <div class="step"><span class="n">4</span><b>Cho app nhận cấu hình mới</b><p><b>Tắt hẳn app rồi mở lại</b>. Bản <b>debug</b> lấy cấu hình mới gần như ngay; bản <b>release</b> có thể mất tới <b>1 giờ</b> — muốn nhanh thì <b>xoá dữ liệu app</b>.</p></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--ok)"></i>Công tắc xanh = <b>Bật</b></span>
+      <span><i class="dot" style="background:#cdc7e0"></i>Công tắc xám = <b>Tắt</b></span>
+      <span><i class="dot" style="background:var(--warn)"></i>Nền cam = <b>khác mặc định</b> (bấm “Trả về mặc định” để hoàn tác dòng đó)</span>
+      <span><span class="badge test">CHỈ ĐỂ TEST</span> = đừng để bật khi phát hành</span>
+    </div>
+    <details class="faq">
+      <summary>❓ Câu hỏi thường gặp (bấm để mở)</summary>
+      <div class="faq-body">
+        <p><b>Sửa xong mà app không đổi?</b>Kiểm tra đã bấm <b>Publish changes</b> trên Firebase chưa, rồi tắt hẳn app và mở lại. Bản release cache tới 1 giờ → xoá dữ liệu app để lấy ngay.</p>
+        <p><b>Tắt “cả unit” khác tắt “một vị trí” thế nào?</b>Tắt cả unit (công tắc trên tiêu đề unit) = mọi chỗ dùng unit đó đều không có quảng cáo. Tắt một vị trí = chỉ mất quảng cáo ở đúng màn đó.</p>
+        <p><b>Đã mua Premium thì sao?</b>User đã mua (hoặc bật “Coi mọi người là Premium”) sẽ <b>không thấy bất kỳ quảng cáo nào</b>, bất kể các công tắc khác.</p>
+        <p><b>Ô “Ad unit ID” để trống được không?</b>Được, và nên để trống. Trống = app dùng ID đã build sẵn. Chỉ điền khi cần đổi ID mà không build lại app.</p>
+        <p><b>Field nào không có trong JSON thì sao?</b>App tự dùng giá trị mặc định. Vì vậy khi dán một JSON thiếu field, trang sẽ tự điền mặc định để bạn thấy đầy đủ.</p>
+        <p><b>Lỡ tay sửa sai?</b>Mỗi dòng đã sửa có nút <b>“Trả về mặc định”</b>; hoặc bấm <b>“↺ Về mặc định”</b> ở trên cùng để làm lại từ đầu.</p>
+      </div>
+    </details>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panels"></div>
+
+  <section class="card hidden" id="panel-json">
+    <h3>📄 JSON sẽ dán lên Firebase</h3>
+    <p class="hint">Nội dung dưới đây được tạo tự động từ các lựa chọn của bạn. Bạn có thể sửa tay rồi bấm <b>“Áp dụng JSON đã sửa tay”</b>.</p>
+    <textarea id="out" spellcheck="false"></textarea>
+    <div class="bulk" style="margin:12px 0 16px">
+      <button id="btnApplyText" class="primary">Áp dụng JSON đã sửa tay</button>
+      <span id="jsonErr" class="err-text"></span>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgImport">
+  <div class="dlg">
+    <h3>📥 Dán JSON từ Firebase</h3>
+    <p>Mở Firebase Console → Remote Config → parameter <code>ads_config</code> → copy toàn bộ giá trị rồi dán vào ô dưới.</p>
+    <textarea id="importText" spellcheck="false" placeholder='{ "isEnableAds": true, ... }'></textarea>
+    <div id="importErr" class="err-text" style="margin-top:8px"></div>
+    <div class="actions"><button id="btnImportCancel">Huỷ</button><button id="btnImportOk" class="primary">Nạp cấu hình</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_CONFIG = __DEFAULT_CONFIG__;
+
+/* Mỗi field: [key, kiểu, tiêu đề, "Là gì", "Khi test sẽ thấy", đơn vị, ví dụ, cờ] */
+const SECTIONS = [
+  { tab: "general", title: "Công tắc tổng", hint: "Những công tắc ảnh hưởng tới toàn bộ app. Đổi ở đây trước khi test chi tiết từng vị trí.", items: [
+    ["isEnableAds", "bool", "Bật quảng cáo trong app",
+      "Công tắc tổng của mọi loại quảng cáo (Splash, Inter, Native, Banner, App Open).",
+      "Tắt → mở app không thấy bất kỳ quảng cáo nào, các vùng Native/Banner biến mất. Paywall và giới hạn Explain vẫn hoạt động bình thường."],
+    ["isSystemPremium", "bool", "Coi mọi người dùng là Premium",
+      "Giả lập như ai cũng đã mua gói Premium.",
+      "Bật → không quảng cáo, không mở Paywall.", "", "", "test"],
+    ["isAlwaysFirstFlow", "bool", "Luôn chạy lại luồng giới thiệu",
+      "Luồng đầu = Language → Intro → Paywall → Home, bình thường chỉ chạy 1 lần sau khi cài.",
+      "Bật → mỗi lần mở app đều đi lại từ màn chọn ngôn ngữ. Dùng để test quảng cáo luồng đầu mà không phải cài lại app.", "", "", "test"],
+    ["isAlwaysShowWelcome", "bool", "Luôn hiện màn Welcome sau Splash",
+      "Màn Welcome nằm giữa Splash và luồng tiếp theo, có Native ở dưới.",
+      "Bật → sau Splash luôn qua Welcome. Tắt → chỉ qua Welcome khi cần bù quảng cáo Splash bị lỡ."],
+    ["intervalTime", "int", "Khoảng nghỉ tối thiểu giữa 2 quảng cáo Inter",
+      "Sau khi một Inter (quảng cáo toàn màn hình) vừa hiện, app sẽ không hiện Inter khác trong khoảng thời gian này.",
+      "Đặt 30 → vừa hiện 1 Inter thì trong 30 giây tiếp theo sẽ không có Inter nữa.", "giây", "Gợi ý: 30 giây. Đặt 0 khi cần test liên tục."],
+  ]},
+  { tab: "splash", title: "Quảng cáo lúc mở app (Splash)", hint: "Splash là màn đầu tiên khi mở app. Ở đây có 1 quảng cáo toàn màn hình (Inter hoặc App Open) và 1 Native nhỏ.", items: [
+    ["switchInterSplashOrAoaSplash", "bool", "Dùng Inter (bật) hay App Open (tắt) ở Splash",
+      "Chọn loại quảng cáo toàn màn hình khi mở app. Bật = dùng unit <code>int_splash</code>; Tắt = dùng unit <code>aoa_splash</code>.",
+      "Hai loại nhìn gần giống nhau; khác ở định dạng mạng quảng cáo trả về."],
+    ["timeOutSplash", "int", "Chờ quảng cáo Splash tối đa",
+      "Thời gian tối đa app đứng ở Splash để chờ quảng cáo tải xong.",
+      "Mạng chậm, quá thời gian này mà chưa có quảng cáo → app đi tiếp, không hiện quảng cáo Splash (sẽ được bù ở Welcome / Paywall nếu có).", "giây", "Gợi ý: 12 giây."],
+    ["switchLoadNativeSplashSequential", "bool", "Tải Native Splash xong rồi mới tải Inter / App Open",
+      "Tắt = tải song song cả hai (nhanh hơn). Bật = tải lần lượt.",
+      "Bật → thời gian chờ ở Splash thường lâu hơn."],
+    ["timeOutNativeSplash", "int", "Chờ Native Splash tối đa",
+      "Thời gian tối đa chờ Native ở đáy màn Splash.",
+      "Quá thời gian chưa có Native → bỏ qua Native, đi tiếp.", "giây", "Gợi ý: 8 giây."],
+    ["timeDelayNativeSplash", "int", "Giữ Native Splash thêm sau khi hiện",
+      "Khi Native Splash đã hiện, app đứng thêm bấy nhiêu giây để người dùng kịp nhìn thấy.",
+      "Đặt 0 → Native vừa hiện là chuyển ngay.", "giây", "Gợi ý: 1 giây."],
+  ]},
+  { tab: "paywall", title: "Màn mua gói (Paywall)", hint: "", items: [
+    ["timeAppearClosePaywall", "int", "Nút ✕ đóng Paywall hiện sau",
+      "Khi mở Paywall, nút đóng ✕ bị ẩn trong bấy nhiêu giây.",
+      "Đặt 3 → phải chờ 3 giây mới đóng được Paywall. Đặt 0 → hiện ngay.", "giây", "Gợi ý: 3 giây."],
+  ]},
+  { tab: "paywall", title: "Gói mua trên Google Play", hint: "Phải trùng chính xác với Product ID trong Google Play Console. Sai ID → gói hiện “không khả dụng”, không mua được.", items: [
+    ["productIdWeek", "text", "Product ID gói tuần", "ID gói đăng ký theo tuần.", "", "", "Ví dụ: weekly_premium_4.99"],
+    ["productIdMonth", "text", "Product ID gói tháng", "ID gói đăng ký theo tháng.", "", "", "Ví dụ: monthly_premium_9.99"],
+    ["productIdYear", "text", "Product ID gói năm", "ID gói đăng ký theo năm (gói được chọn sẵn).", "", "", "Ví dụ: yearly_premium_49.99"],
+  ]},
+  { tab: "paywall", title: "Đường dẫn pháp lý", hint: "Hiện ở chân màn Paywall.", items: [
+    ["linkPrivacy", "text", "Link Privacy Policy", "Mở khi bấm “Privacy Policy”.", "Để trống → bấm vào không có phản ứng gì.", "", "Ví dụ: https://example.com/privacy"],
+    ["linkTos", "text", "Link Terms of Service", "Mở khi bấm “Terms of Use”.", "Để trống → bấm vào không có phản ứng gì.", "", "Ví dụ: https://example.com/terms"],
+  ]},
+  { tab: "nativefull", title: "Quảng cáo Native toàn màn hình", hint: "Native toàn màn hình hiện sau Inter (trong app và sau Splash) và giữa các trang Intro.", items: [
+    ["timeCloseNativeFull", "int", "Nút ✕ đóng Native full hiện sau",
+      "Thời gian người dùng phải xem Native full trước khi đóng được.",
+      "Đặt 3 → 3 giây đầu chỉ thấy đồng hồ đếm ngược ở góc.", "giây", "Gợi ý: 3 giây."],
+    ["ratioOpenStore", "int", "Tỉ lệ hiện nút “Open Store” thay cho nút ✕",
+      "Thỉnh thoảng góc Native full hiện chữ “Open Store” (bấm vào sẽ mở cửa hàng của quảng cáo) thay vì nút ✕.",
+      "0 = không bao giờ, 100 = lần nào cũng hiện, 20 = khoảng 1/5 số lần.", "%", "Gợi ý: 20%."],
+    ["timeDisappearOpenStore", "int", "“Open Store” đổi lại thành nút ✕ sau",
+      "Khi đang hiện “Open Store”, sau bấy nhiêu giây sẽ đổi thành nút ✕ để người dùng đóng được.",
+      "", "giây", "Gợi ý: 3 giây."],
+  ]},
+  { tab: "language", title: "Màn chọn ngôn ngữ (luồng đầu)", hint: "", items: [
+    ["timeLanguagePrepare", "int", "Thời gian thanh “Đang chuẩn bị” (Language 1)",
+      "Thanh tiến trình chạy ở màn chọn ngôn ngữ đầu tiên.",
+      "⚠️ App đang hiểu số này là <b>mili-giây</b>: 3 = 0,003 giây (gần như chạy xong ngay). Muốn 3 giây thì nhập 3000.", "ms", "", "warn"],
+    ["timeLanguageLoading", "int", "Thời gian vòng loading ở nút Done (Language 3)",
+      "Vòng tròn chạy quanh nút xác nhận ngôn ngữ.",
+      "⚠️ Cũng tính bằng <b>mili-giây</b>: muốn 3 giây thì nhập 3000.", "ms", "", "warn"],
+  ]},
+  { tab: "other", title: "Facebook", hint: "Dùng để gửi sự kiện / doanh thu quảng cáo về Facebook. Tester thường không cần sửa.", items: [
+    ["facebookId", "text", "Facebook App ID", "Để trống = dùng ID có sẵn trong app (nếu có).", "Đổi ID sẽ có hiệu lực từ <b>lần mở app tiếp theo</b>.", "", "Ví dụ: 1234567890123456"],
+    ["facebookClientToken", "text", "Facebook Client Token", "Đi kèm App ID ở trên; thiếu một trong hai thì Facebook không được khởi tạo.", "", "", ""],
+  ]},
+];
+
+const OPEN_STORE_LANGS = { en: "English", vi: "Tiếng Việt", hi: "हिन्दी (Hindi)", es: "Español", pt: "Português", de: "Deutsch", ko: "한국어 (Hàn)", ja: "日本語 (Nhật)", fr: "Français", it: "Italiano", ar: "العربية (Ả Rập)", th: "ไทย (Thái)", id: "Bahasa Indonesia", tr: "Türkçe", zh: "简体中文", tw: "繁體中文", ru: "Русский", ms: "Bahasa Melayu", phi: "Filipino" };
+
+const KIND = { inter: "Toàn màn hình", aoa: "Mở app", native: "Native", nativefull: "Native toàn màn", banner: "Banner" };
+const UNITS = [
+  { group: "Lúc mở app (Splash)", key: "aoa_splash", kind: "aoa", name: "App Open lúc mở app", desc: "Quảng cáo toàn màn hình ở Splash — chỉ dùng khi đã TẮT “Dùng Inter ở Splash”." },
+  { group: "Lúc mở app (Splash)", key: "int_splash", kind: "inter", name: "Inter lúc mở app", desc: "Quảng cáo toàn màn hình ở Splash — dùng khi BẬT “Dùng Inter ở Splash” (mặc định)." },
+  { group: "Lúc mở app (Splash)", key: "nt_splash", kind: "native", name: "Native ở Splash & Welcome", desc: "Khối quảng cáo nhỏ ở đáy màn Splash và màn Welcome.", color: true },
+  { group: "Lúc mở app (Splash)", key: "nt_full_splash", kind: "nativefull", name: "Native toàn màn sau Splash", desc: "Hiện ngay sau khi người dùng đóng quảng cáo Splash." },
+  { group: "Màn chọn ngôn ngữ", key: "nt_lang1", kind: "native", name: "Native · Language 1", desc: "Đáy màn chọn ngôn ngữ đầu tiên." },
+  { group: "Màn chọn ngôn ngữ", key: "nt_lang2", kind: "native", name: "Native · Language 2", desc: "Sau khi chọn một ngôn ngữ." },
+  { group: "Màn chọn ngôn ngữ", key: "nt_lang3", kind: "native", name: "Native · Language 3", desc: "Bước xác nhận ngôn ngữ." },
+  { group: "Màn chọn ngôn ngữ", key: "nt_lang4", kind: "native", name: "Native · Language 4", desc: "Bước cuối (chỉ khi đi từ Splash)." },
+  { group: "Màn giới thiệu (Intro)", key: "nt_onb1", kind: "native", name: "Native · Intro trang 1", desc: "Khối Native nhỏ trên trang giới thiệu 1." },
+  { group: "Màn giới thiệu (Intro)", key: "nt_onb2", kind: "native", name: "Native · Intro trang 2", desc: "" },
+  { group: "Màn giới thiệu (Intro)", key: "nt_onb3", kind: "native", name: "Native · Intro trang 3", desc: "" },
+  { group: "Màn giới thiệu (Intro)", key: "nt_onb4", kind: "native", name: "Native · Intro trang 4", desc: "", unused: true },
+  { group: "Màn giới thiệu (Intro)", key: "nt_full_onb1", kind: "nativefull", name: "Native toàn màn · sau Intro 1", desc: "Chèn thành 1 trang riêng giữa Intro 1 và Intro 2. Tắt → trang này biến mất khỏi Intro." },
+  { group: "Màn giới thiệu (Intro)", key: "nt_full_onb2", kind: "nativefull", name: "Native toàn màn · sau Intro 2", desc: "Chèn giữa Intro 2 và Intro 3." },
+  { group: "Màn giới thiệu (Intro)", key: "nt_full_onb3", kind: "nativefull", name: "Native toàn màn · sau Intro 3", desc: "Trang cuối cùng của Intro." },
+  { group: "Màn giới thiệu (Intro)", key: "nt_full_onb4", kind: "nativefull", name: "Native toàn màn · sau Intro 4", desc: "", unused: true },
+  { group: "Trong app", key: "aoa", kind: "aoa", name: "App Open khi quay lại app", desc: "Hiện khi người dùng thoát ra màn hình chính điện thoại rồi quay lại app." },
+  { group: "Trong app", key: "int_inapp", kind: "inter", name: "Inter trong app", desc: "Quảng cáo toàn màn hình trong app (hiện tại: khi đóng Paywall cuối luồng giới thiệu)." },
+  { group: "Trong app", key: "nt_full_all", kind: "nativefull", name: "Native toàn màn sau Inter", desc: "Hiện ngay sau khi đóng Inter trong app. Phải bật cả Inter tương ứng thì mới có." },
+  { group: "Trong app", key: "nt_inapp", kind: "native", name: "Native trong các màn", desc: "Khối quảng cáo nhỏ dùng chung cho các màn trong app.", color: true },
+  { group: "Trong app", key: "bn_inapp", kind: "banner", name: "Banner đáy màn hình", desc: "Dải quảng cáo nằm sát đáy màn hình." },
+];
+
+const PLACEMENT_LABELS = {
+  inter_close_paywall: "Đóng Paywall ở cuối luồng giới thiệu",
+};
+Object.keys(PLACEMENT_LABELS).filter(k => k.startsWith("inter_")).forEach(k => {
+  PLACEMENT_LABELS["native_full_" + k] = "Sau Inter: " + PLACEMENT_LABELS[k];
+});
+
+const PLACEMENT_GROUPS = [
+  ["🧭 Chuyển màn", /_close_paywall$/],
+];
+
+const TABS = [
+  ["general", "🏠 Tổng quan", "Các công tắc quan trọng nhất. Nếu chỉ cần tắt/bật quảng cáo hoặc giả lập Premium để test, bạn chỉ cần tab này."],
+  ["units", "📍 Từng vị trí quảng cáo", "Mỗi <b>unit</b> là một loại quảng cáo. Bấm vào tên unit để mở chi tiết, bên trong có danh sách <b>vị trí</b> (màn hình cụ thể) để bật/tắt riêng từng chỗ."],
+  ["splash", "🚀 Splash", "Quảng cáo xuất hiện ngay khi mở app."],
+  ["paywall", "💎 Paywall & gói mua", "Màn mua gói Premium."],
+  ["nativefull", "🖼️ Native toàn màn", "Quảng cáo dạng ảnh/video chiếm toàn màn hình, có nút đóng ở góc."],
+  ["language", "🌐 Màn ngôn ngữ", "Các thời gian chờ ở luồng chọn ngôn ngữ lúc mới cài app."],
+  ["openstore", "🏷️ Chữ “Open Store”", "Chữ hiển thị trên nút “Open Store” của Native toàn màn, theo từng ngôn ngữ của máy."],
+  ["other", "🔧 Khác", "Thiết lập kỹ thuật, thường không cần sửa khi test."],
+  ["json", "📄 Xem JSON", "Xem trước nội dung sẽ dán lên Firebase."],
+];
+
+let config = clone(DEFAULT_CONFIG);
+let activeTab = "general";
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function getIn(obj, path) { return path.reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function get(path) { return getIn(config, path); }
+function getDefault(path) { return getIn(DEFAULT_CONFIG, path); }
+function set(path, value) {
+  let o = config;
+  path.slice(0, -1).forEach((k, i) => { if (o[k] == null || typeof o[k] !== "object") o[k] = typeof path[i + 1] === "number" ? [] : {}; o = o[k]; });
+  o[path[path.length - 1]] = value;
+  refreshMeta();
+}
+function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function showDefault(v, type) {
+  if (type === "bool") return v ? "Bật" : "Tắt";
+  if (v === "" || v == null) return "(trống)";
+  return String(v);
+}
+
+function control(path, type, unit) {
+  const v = get(path);
+  const p = esc(JSON.stringify(path));
+  if (type === "bool") return `<label class="switch-wrap"><span class="${v ? "lbl-on" : "lbl-off"}" data-lbl="${p}">${v ? "Bật" : "Tắt"}</span><span class="switch"><input type="checkbox" data-path="${p}" data-type="bool" ${v ? "checked" : ""}><span></span></span></label>`;
+  if (type === "int") return `<div class="num"><input type="number" min="0" step="1" inputmode="numeric" data-path="${p}" data-type="int" value="${esc(v ?? 0)}">${unit ? `<span>${esc(unit)}</span>` : ""}</div>`;
+  return `<input type="text" data-path="${p}" data-type="text" value="${esc(v ?? "")}" placeholder="(để trống)">`;
+}
+
+function rowHtml(path, type, title, what, effect, unit, example, flag) {
+  const changed = !same(get(path), getDefault(path));
+  const badges = (flag === "test" ? `<span class="badge test">CHỈ ĐỂ TEST</span>` : "") + (flag === "warn" ? `<span class="badge test">LƯU Ý ĐƠN VỊ</span>` : "");
+  const meta = [example ? `<span class="eg">💡 ${example}</span>` : "", `<span class="def">Mặc định: <b>${esc(showDefault(getDefault(path), type))}${unit && type === "int" ? " " + esc(unit) : ""}</b></span>`].join("");
+  return `<div class="row${changed ? " changed" : ""}" data-row="${esc(JSON.stringify(path))}">
+    <div>
+      <div class="title">${esc(title)}${badges}<span class="badge changed ${changed ? "" : "hidden"}" data-badge>ĐÃ SỬA</span></div>
+      <div class="key"><code>${esc(path.join("."))}</code></div>
+      ${what ? `<p class="desc"><b>Là gì:</b> ${what}</p>` : ""}
+      ${effect ? `<p class="desc"><b>Khi test sẽ thấy:</b> ${effect}</p>` : ""}
+      <div class="meta">${meta}</div>
+    </div>
+    <div class="control">${control(path, type, unit)}<button class="reset-one ${changed ? "" : "hidden"}" data-reset="${esc(JSON.stringify(path))}">↺ Trả về mặc định</button></div>
+  </div>`;
+}
+
+function placementRow(path, label) {
+  const changed = !same(get(path), getDefault(path));
+  return `<div class="row${changed ? " changed" : ""}" data-row="${esc(JSON.stringify(path))}">
+    <div><div class="title">${esc(label)}<span class="badge changed ${changed ? "" : "hidden"}" data-badge>ĐÃ SỬA</span></div><div class="key"><code>${esc(path[path.length - 1])}</code></div></div>
+    <div class="control">${control(path, "bool")}</div></div>`;
+}
+
+function renderSections(tab) {
+  return SECTIONS.filter(s => s.tab === tab).map(s => `<section class="card"><h3>${esc(s.title)}</h3>${s.hint ? `<p class="hint">${s.hint}</p>` : ""}
+    ${s.items.map(([k, t, title, what, effect, unit, eg, flag]) => rowHtml([k], t, title, what, effect, unit, eg, flag)).join("")}</section>`).join("");
+}
+
+function renderOpenStore() {
+  return `<section class="card"><h3>Chữ trên nút “Open Store”</h3><p class="hint">Chỉ hiện khi trúng tỉ lệ <b>“Tỉ lệ hiện nút Open Store”</b> ở tab Native toàn màn. App chọn chữ theo ngôn ngữ đang dùng; ô để trống sẽ dùng chữ mặc định có sẵn.</p>
+    ${Object.entries(OPEN_STORE_LANGS).map(([k, n]) => rowHtml(["openStoreTitle", k], "text", n, "", "", "", "", "")).join("")}</section>`;
+}
+
+function hexOf(v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v : "#ffffff"; }
+
+function renderUnit(u, open) {
+  const base = ["units", u.key];
+  const unit = get(base) || {};
+  const def = getDefault(base) || {};
+  const placements = Object.keys(def.placements || unit.placements || {});
+  const badgeUnused = u.unused ? `<span class="badge unused">APP CHƯA DÙNG</span>` : "";
+  let html = `<details class="unit" data-unit="${esc(u.key)}" ${open ? "open" : ""}><summary>
+      <span class="chev">▶</span>
+      <div class="t"><b>${esc(u.name)} <span class="kind">${KIND[u.kind]}</span>${badgeUnused}</b><small><code>${esc(u.key)}</code>${u.desc ? " — " + esc(u.desc) : ""}${placements.length ? ` · <b>${placements.length} vị trí</b>` : ""}</small></div>
+      <div data-stop>${control([...base, "enable"], "bool")}</div>
+    </summary><div class="body">`;
+  if (u.unused) html += `<div class="note info">App hiện <b>chưa có màn nào dùng unit này</b> (Intro chỉ có 3 trang). Bật/tắt không làm thay đổi gì.</div>`;
+  if (placements.length) html += `<div class="note info">Công tắc ở tiêu đề tắt <b>toàn bộ</b> unit. Muốn tắt quảng cáo ở <b>một màn cụ thể</b>, dùng danh sách vị trí bên dưới.</div>`;
+  html += rowHtml([...base, "id"], "text", "Ad unit ID", "Mã quảng cáo AdMob của unit này.", "Để trống = dùng ID có sẵn trong app (khuyên dùng). Chỉ điền khi cần đổi ID gấp mà không build lại app.", "", "Ví dụ: ca-app-pub-1234567890/1234567890", "");
+  if ("high_floor_id" in def || "high_floor_id" in unit) html += rowHtml([...base, "high_floor_id"], "text", "High floor ID", "Mã quảng cáo giá cao, app sẽ thử tải mã này trước rồi mới tới ID thường.", "Để trống = không dùng high floor.", "", "", "");
+  if (u.color) {
+    const c = unit.color || {}, cta = c.cta || [];
+    const sw = (path, val, label) => `<div><label>${label}</label><div class="c"><input type="color" data-color="${esc(JSON.stringify(path))}" value="${hexOf(val)}"><input type="text" data-path="${esc(JSON.stringify(path))}" data-type="text" value="${esc(val || "")}" placeholder="#RRGGBB"></div></div>`;
+    html += `<div class="row"><div><div class="title">🎨 Màu của khối Native</div><p class="desc"><b>Là gì:</b> màu nút hành động (CTA, chuyển màu từ màu 1 sang màu 2), màu nền và màu viền của khối quảng cáo.</p><p class="desc"><b>Khi test sẽ thấy:</b> màu khối Native đổi theo ngay lần mở app sau. Nhập mã dạng <code>#RRGGBB</code> hoặc bấm ô màu để chọn.</p></div><div></div></div>
+      <div class="colors">${sw([...base, "color", "cta", 0], cta[0], "Nút CTA – màu 1")}${sw([...base, "color", "cta", 1], cta[1], "Nút CTA – màu 2")}${sw([...base, "color", "background"], c.background, "Màu nền")}${sw([...base, "color", "border"], c.border, "Màu viền")}</div>`;
+  }
+  if (placements.length) {
+    html += `<div class="bulk"><span class="bt">📍 Vị trí hiển thị</span><button data-bulk="${esc(u.key)}" data-val="1">✅ Bật hết</button><button data-bulk="${esc(u.key)}" data-val="0">⛔ Tắt hết</button></div>`;
+    PLACEMENT_GROUPS.forEach(([gName, re]) => {
+      const ks = placements.filter(k => re.test(k));
+      if (ks.length) html += `<div class="group-title">${esc(gName)}</div><div class="placements">${ks.map(k => placementRow([...base, "placements", k], PLACEMENT_LABELS[k] || k)).join("")}</div>`;
+    });
+    const rest = placements.filter(k => !PLACEMENT_GROUPS.some(([, re]) => re.test(k)));
+    if (rest.length) html += `<div class="group-title">Khác</div><div class="placements">${rest.map(k => placementRow([...base, "placements", k], PLACEMENT_LABELS[k] || k)).join("")}</div>`;
+  }
+  return html + `</div></details>`;
+}
+
+function renderUnits(openKeys) {
+  const groups = [...new Set(UNITS.map(u => u.group))];
+  return groups.map(g => `<section class="card"><h3>${esc(g)}</h3>${UNITS.filter(u => u.group === g).map(u => renderUnit(u, openKeys.includes(u.key))).join("")}</section>`).join("");
+}
+
+function tabChanges(tab) {
+  if (tab === "units") return countChanges(config.units, DEFAULT_CONFIG.units);
+  if (tab === "openstore") return countChanges(config.openStoreTitle, DEFAULT_CONFIG.openStoreTitle);
+  if (tab === "json") return 0;
+  return SECTIONS.filter(s => s.tab === tab).flatMap(s => s.items).filter(([k]) => !same(config[k], DEFAULT_CONFIG[k])).length;
+}
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TABS.map(([k, n]) => {
+    const c = tabChanges(k);
+    return `<button data-tab="${k}" class="${k === activeTab ? "active" : ""}">${n}${c ? ` <span class="cnt">${c}</span>` : ""}</button>`;
+  }).join("");
+}
+
+function render() {
+  renderTabs();
+  const panels = document.getElementById("panels");
+  const openKeys = [...panels.querySelectorAll("details.unit[open]")].map(d => d.dataset.unit);
+  const intro = TABS.find(t => t[0] === activeTab)[2];
+  let html = `<div class="tab-intro">${intro}</div>`;
+  if (activeTab === "units") html += renderUnits(openKeys);
+  else if (activeTab === "openstore") html += renderOpenStore();
+  else if (activeTab !== "json") html += renderSections(activeTab);
+  panels.innerHTML = html;
+  document.getElementById("panel-json").classList.toggle("hidden", activeTab !== "json");
+  refreshMeta();
+}
+
+function countChanges(a, b) {
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a)) {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    let n = 0; keys.forEach(k => { n += countChanges(a[k], b[k]); }); return n;
+  }
+  return same(a, b) ? 0 : 1;
+}
+
+function refreshMeta() {
+  const n = countChanges(config, DEFAULT_CONFIG);
+  const el = document.getElementById("changeCount");
+  el.textContent = n ? `✏️ Đã sửa ${n} mục so với mặc định` : "✅ Đang là cấu hình mặc định";
+  el.className = "status" + (n ? " changed" : "");
+  document.getElementById("out").value = JSON.stringify(config, null, 2);
+  document.querySelectorAll("[data-row]").forEach(r => {
+    const path = JSON.parse(r.dataset.row);
+    const changed = !same(get(path), getDefault(path));
+    r.classList.toggle("changed", changed);
+    r.querySelector("[data-badge]")?.classList.toggle("hidden", !changed);
+    r.querySelector("[data-reset]")?.classList.toggle("hidden", !changed);
+  });
+  document.querySelectorAll("[data-lbl]").forEach(l => {
+    const on = !!get(JSON.parse(l.dataset.lbl));
+    l.textContent = on ? "Bật" : "Tắt"; l.className = on ? "lbl-on" : "lbl-off";
+  });
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => {
+    const c = tabChanges(b.dataset.tab);
+    const name = TABS.find(t => t[0] === b.dataset.tab)[1];
+    b.innerHTML = name + (c ? ` <span class="cnt">${c}</span>` : "");
+  });
+}
+
+function syncInputs() {
+  document.querySelectorAll("[data-path]").forEach(el => {
+    const v = get(JSON.parse(el.dataset.path));
+    if (el.dataset.type === "bool") el.checked = !!v; else el.value = v ?? "";
+  });
+  document.querySelectorAll("[data-color]").forEach(el => { el.value = hexOf(get(JSON.parse(el.dataset.color))); });
+  refreshMeta();
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function parseConfig(text) {
+  const parsed = JSON.parse(text);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Nội dung phải là một object dạng { ... }");
+  return parsed;
+}
+
+// Field vắng trên Firebase thì app dùng mặc định → điền mặc định vào form để tester thấy đủ
+function mergeWithDefaults(src) {
+  const out = clone(DEFAULT_CONFIG);
+  const walk = (dst, s) => Object.entries(s).forEach(([k, v]) => {
+    if (v && typeof v === "object" && !Array.isArray(v) && dst[k] && typeof dst[k] === "object" && !Array.isArray(dst[k])) walk(dst[k], v);
+    else dst[k] = clone(v);
+  });
+  walk(out, src);
+  return out;
+}
+
+function applyConfig(text, source) {
+  config = mergeWithDefaults(parseConfig(text));
+  render();
+  toast(`Đã nạp cấu hình ${source}`);
+}
+
+/* ---------- Sự kiện ---------- */
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab) { activeTab = tab.dataset.tab; render(); window.scrollTo({ top: document.querySelector("nav.tabs").offsetTop - 70, behavior: "smooth" }); return; }
+  const bulk = e.target.closest("[data-bulk]");
+  if (bulk) {
+    const key = bulk.dataset.bulk, val = bulk.dataset.val === "1";
+    Object.keys(get(["units", key, "placements"]) || {}).forEach(k => set(["units", key, "placements", k], val));
+    syncInputs(); toast(val ? "Đã bật tất cả vị trí" : "Đã tắt tất cả vị trí"); return;
+  }
+  const reset = e.target.closest("[data-reset]");
+  if (reset) { const path = JSON.parse(reset.dataset.reset); set(path, clone(getDefault(path))); syncInputs(); return; }
+  // Bấm công tắc trên tiêu đề unit: không mở/đóng khung chi tiết
+  if (e.target.closest("summary [data-stop]")) {
+    e.preventDefault();
+    const input = e.target.closest("summary [data-stop]").querySelector("input");
+    input.checked = !input.checked;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+});
+
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.color) {
+    const v = el.value.toUpperCase();
+    set(JSON.parse(el.dataset.color), v);
+    const txt = el.parentElement.querySelector("input[type=text]"); if (txt) txt.value = v;
+    return;
+  }
+  if (!el.dataset.path) return;
+  const path = JSON.parse(el.dataset.path);
+  if (el.dataset.type === "bool") set(path, el.checked);
+  else if (el.dataset.type === "int") {
+    let n = Math.round(Number(el.value));
+    if (!Number.isFinite(n) || n < 0) n = 0;
+    el.value = n; set(path, n);
+  } else set(path, el.value.trim());
+});
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.path && el.dataset.type === "text") {
+    set(JSON.parse(el.dataset.path), el.value.trim());
+    const sw = el.parentElement.querySelector("input[type=color]");
+    if (sw && /^#[0-9a-f]{6}$/i.test(el.value.trim())) sw.value = el.value.trim();
+  }
+});
+
+document.getElementById("btnCopy").onclick = async () => {
+  const text = JSON.stringify(config, null, 2);
+  try { await navigator.clipboard.writeText(text); toast("✅ Đã copy — dán vào ads_config trên Firebase rồi Publish"); }
+  catch { activeTab = "json"; render(); const o = document.getElementById("out"); o.focus(); o.select(); toast("Trình duyệt chặn copy tự động — nhấn Ctrl+C để copy phần đã chọn"); }
+};
+document.getElementById("btnDownload").onclick = () => {
+  const blob = new Blob([JSON.stringify(config, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ads_config.json"; a.click();
+  URL.revokeObjectURL(a.href); toast("Đã tải file ads_config.json");
+};
+document.getElementById("btnReset").onclick = () => {
+  if (confirm("Đưa TOÀN BỘ cấu hình về mặc định?\nMọi chỉnh sửa hiện tại sẽ mất.")) { config = clone(DEFAULT_CONFIG); render(); toast("Đã đưa về mặc định"); }
+};
+const dlg = document.getElementById("dlgImport");
+document.getElementById("btnImport").onclick = () => { document.getElementById("importErr").textContent = ""; document.getElementById("importText").value = ""; dlg.showModal(); document.getElementById("importText").focus(); };
+document.getElementById("btnImportCancel").onclick = () => dlg.close();
+document.getElementById("btnImportOk").onclick = () => {
+  const text = document.getElementById("importText").value.trim();
+  if (!text) { document.getElementById("importErr").textContent = "Bạn chưa dán nội dung."; return; }
+  try { applyConfig(text, "từ Firebase"); dlg.close(); }
+  catch (ex) { document.getElementById("importErr").textContent = "JSON không hợp lệ: " + ex.message; }
+};
+document.getElementById("fileInput").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { applyConfig(t, "từ file " + f.name); } catch (ex) { alert("File không phải JSON hợp lệ:\n" + ex.message); } });
+  e.target.value = "";
+};
+document.getElementById("btnApplyText").onclick = () => {
+  const err = document.getElementById("jsonErr");
+  try { applyConfig(document.getElementById("out").value, "đã sửa tay"); err.textContent = ""; }
+  catch (ex) { err.textContent = "Lỗi JSON: " + ex.message; }
+};
+
+render();
+</script>
+</body>
+</html>
