@@ -42,7 +42,7 @@ fun LibsAdsMonetTheme(
     val appColors = if (darkTheme) DarkAppColors else LightAppColors
     CompositionLocalProvider(LocalAppColors provides appColors) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+            colorScheme = LightColorScheme,
             typography = Typography,
             content = content
         )

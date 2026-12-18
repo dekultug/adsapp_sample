@@ -1,6 +1,11 @@
 package com.libads.monet.app.presentation.a_config.apprun
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -25,6 +30,7 @@ import com.libads.monet.app.presentation.welcome.WelcomeScreen
 import com.libads.monet.app.ui.theme.AppTheme
 import com.libads.monet.app.ui.theme.AppThemeState
 import com.libads.monet.app.ui.theme.LibsAdsMonetTheme
+import com.libads.monet.flow.common.extension.compose.ScaffoldApp
 import com.libads.monet.flow.ui.MonetFlowActivity
 import com.libads.monet.flow.ui.MonetFlowUi
 import com.libads.monet.kit.ui.NativeFullStyle
@@ -60,8 +66,15 @@ class MainActivity : MonetFlowActivity() {
         composable(Screen.HomeScreen.fullRoute) { HomeScreen(navController) }
         composable(
             route = AppScreen.DetailScreen.fullRoute,
-            arguments = listOf(navArgument(AppScreen.DETAIL_TITLE_KEY) { type = NavType.StringType; nullable = true; defaultValue = null }),
-        ) { entry -> DetailScreen(navController, title = entry.arguments?.getString(AppScreen.DETAIL_TITLE_KEY)) }
+            arguments = listOf(navArgument(AppScreen.DETAIL_TITLE_KEY) {
+                type = NavType.StringType; nullable = true; defaultValue = null
+            }),
+        ) { entry ->
+            DetailScreen(
+                navController,
+                title = entry.arguments?.getString(AppScreen.DETAIL_TITLE_KEY)
+            )
+        }
     }
 
     override fun onRemoteConfigApplied() {

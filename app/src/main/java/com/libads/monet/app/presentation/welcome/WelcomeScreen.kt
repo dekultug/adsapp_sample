@@ -35,9 +35,7 @@ fun WelcomeScreen(state: WelcomeUiState, actions: WelcomeActions) {
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding(),
+                .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.weight(TOP_SPACE_WEIGHT))
@@ -56,7 +54,7 @@ fun WelcomeScreen(state: WelcomeUiState, actions: WelcomeActions) {
             onNext = actions.next,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .statusBarsPadding()
+
                 .padding(top = 8.dp, end = 8.dp)
         )
     }

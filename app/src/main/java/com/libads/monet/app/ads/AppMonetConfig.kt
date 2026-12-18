@@ -36,7 +36,7 @@ object AppMonetConfig {
         ),
         enableFacebook = FacebookInitializer.isInitialized,
         initSdkBeforeConsent = false,
-        forceLightAdActivityBars = true,
+        forceLightAdActivityBars = false,
     )
 
     fun flow(): MonetFlowConfig = MonetFlowConfig(

@@ -220,7 +220,7 @@ dependencies {
     implementation("androidx.hilt:hilt-work:1.3.0")
     ksp("androidx.hilt:hilt-compiler:1.3.0")
 
-    implementation("com.libads.monet:monet-flow:${providers.gradleProperty("monet.version").get()}")
+    implementation("com.libads.monet:monet-flow:1.3.4")
     implementation("com.facebook.android:facebook-android-sdk:18.1.3")
     implementation ("com.google.ads.mediation:facebook:6.20.0.2")
     implementation ("com.google.ads.mediation:mintegral:16.9.91.2")

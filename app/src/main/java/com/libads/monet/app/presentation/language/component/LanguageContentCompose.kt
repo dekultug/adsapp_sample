@@ -46,66 +46,60 @@ fun LanguageContent(
 
     nativeAd: @Composable (() -> Unit)? = null,
 ) {
-    ScaffoldApp(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = AppTheme.colors.background
-    ) { paddingValues ->
-        Column(
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AppTheme.colors.background)
+    ) {
+        Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(AppTheme.colors.background)
-                .padding(paddingValues)
+                .fillMaxWidth()
+                .height(PROGRESS_SLOT_HEIGHT)
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(PROGRESS_SLOT_HEIGHT)
-            ) {
-                if (step == LANGUAGE_STEP.PREPARING) {
-                    LanguagePrepareProgress(
-                        durationMs = prepareDurationMs,
-                        onFinished = onPrepareFinished
-                    )
-                }
-            }
-
-            LanguageTopBar(
-                modifier = Modifier.zIndex(1f),
-                showBack = !isFromSplash,
-                descriptionRes = step.getResDescription(isFromSplash),
-                onBack = onBack
-            ) {
-                LanguageDoneAction(
-                    step = step,
-                    enabled = selected != null,
-                    showHint = isFromSplash && step == LANGUAGE_STEP.CONFIRM,
-                    loadingDurationMs = loadingDurationMs,
-                    onLoadingFinished = onLoadingFinished,
-                    onClick = onConfirm
+            if (step == LANGUAGE_STEP.PREPARING) {
+                LanguagePrepareProgress(
+                    durationMs = prepareDurationMs,
+                    onFinished = onPrepareFinished
                 )
             }
-
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                items(languages, key = { it.code }) { language ->
-                    LanguageItemCompose(
-                        language = language,
-                        isSelected = selected == language,
-                        isRecommended = recommended == language,
-                        enabled = step != LANGUAGE_STEP.PREPARING,
-                        showClickHint = step == LANGUAGE_STEP.PICK && recommended == language,
-                        onClick = { onSelect(language) }
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.size(4.dp))
-
-            nativeAd?.invoke()
         }
+
+        LanguageTopBar(
+            modifier = Modifier.zIndex(1f),
+            showBack = !isFromSplash,
+            descriptionRes = step.getResDescription(isFromSplash),
+            onBack = onBack
+        ) {
+            LanguageDoneAction(
+                step = step,
+                enabled = selected != null,
+                showHint = isFromSplash && step == LANGUAGE_STEP.CONFIRM,
+                loadingDurationMs = loadingDurationMs,
+                onLoadingFinished = onLoadingFinished,
+                onClick = onConfirm
+            )
+        }
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+        ) {
+            items(languages, key = { it.code }) { language ->
+                LanguageItemCompose(
+                    language = language,
+                    isSelected = selected == language,
+                    isRecommended = recommended == language,
+                    enabled = step != LANGUAGE_STEP.PREPARING,
+                    showClickHint = step == LANGUAGE_STEP.PICK && recommended == language,
+                    onClick = { onSelect(language) }
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.size(4.dp))
+
+        nativeAd?.invoke()
     }
 }
