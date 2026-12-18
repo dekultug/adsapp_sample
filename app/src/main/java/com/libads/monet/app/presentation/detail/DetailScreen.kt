@@ -21,10 +21,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.libads.monet.app.R
 import com.libads.monet.app.ads.NativeAd
-import com.libads.monet.app.presentation.a_config.component.BannerBottomBar
 import com.libads.monet.app.presentation.uninstall.component.BackButton
 import com.libads.monet.app.ui.theme.AppTheme
-import com.libads.monet.flow.core.MonetFlow
 import com.libads.monet.flow.nav.Screen
 import com.libads.monet.flow.nav.buildRoute
 import com.libads.monet.flow.nav.popOr
@@ -63,6 +61,5 @@ fun DetailScreen(navController: NavController, title: String? = null) {
             )
             nativeHelper?.let { NativeAdHelperView(it) }
         }
-        BannerBottomBar(showBanner = !MonetFlow.isPremium)
     }
 }

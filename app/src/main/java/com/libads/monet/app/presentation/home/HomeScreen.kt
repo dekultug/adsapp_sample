@@ -39,7 +39,6 @@ import com.libads.monet.flow.common.autostart.BackgroundReliabilityHelper
 import com.libads.monet.flow.common.extension.compose.safeClick
 import com.libads.monet.flow.common.extension.context.findActivity
 import com.libads.monet.app.presentation.a_config.component.AutoStartDialog
-import com.libads.monet.app.presentation.a_config.component.BannerBottomBar
 import com.libads.monet.app.presentation.a_config.route.AppScreen
 import com.libads.monet.app.presentation.home.model.HomeEffect
 import com.libads.monet.app.presentation.home.model.HomeIntent
@@ -176,7 +175,6 @@ fun HomeScreen(
             InfoRow(R.string.sample_banner_status, state.bannerStatus)
         }
 
-        BannerBottomBar(showBanner = !state.isPremium)
     }
 
     if (state.isAutoStartVisible) {

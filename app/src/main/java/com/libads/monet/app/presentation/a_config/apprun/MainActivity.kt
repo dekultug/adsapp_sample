@@ -1,11 +1,18 @@
 package com.libads.monet.app.presentation.a_config.apprun
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Modifier
+import com.libads.monet.app.presentation.a_config.component.BannerBottomBar
+import com.libads.monet.flow.common.extension.compose.ScaffoldApp
+import com.libads.monet.flow.core.MonetFlow
 import androidx.compose.ui.graphics.toArgb
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -62,19 +69,24 @@ class MainActivity : MonetFlowActivity() {
         }
     }
 
+    @Composable
+    override fun AppScaffold(route: String, content: @Composable (PaddingValues) -> Unit) {
+        val isFeatureScreen = route.isNotEmpty() && !Screen.isFlowRoute(route)
+        ScaffoldApp(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = AppTheme.colors.background,
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            bottomBar = { if (isFeatureScreen) BannerBottomBar(showBanner = !MonetFlow.isPremium) },
+            content = content,
+        )
+    }
+
     override fun NavGraphBuilder.appGraph(navController: NavController) {
         composable(Screen.HomeScreen.fullRoute) { HomeScreen(navController) }
         composable(
             route = AppScreen.DetailScreen.fullRoute,
-            arguments = listOf(navArgument(AppScreen.DETAIL_TITLE_KEY) {
-                type = NavType.StringType; nullable = true; defaultValue = null
-            }),
-        ) { entry ->
-            DetailScreen(
-                navController,
-                title = entry.arguments?.getString(AppScreen.DETAIL_TITLE_KEY)
-            )
-        }
+            arguments = listOf(navArgument(AppScreen.DETAIL_TITLE_KEY) { type = NavType.StringType; nullable = true; defaultValue = null }),
+        ) { entry -> DetailScreen(navController, title = entry.arguments?.getString(AppScreen.DETAIL_TITLE_KEY)) }
     }
 
     override fun onRemoteConfigApplied() {
